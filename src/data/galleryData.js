@@ -53,7 +53,7 @@ export const categories = [
 
 export const imagesByCategory = {
     bathroom: rangePaths("bathroom", "b", 48),
-    kitchen: rangePaths("kitchen", "k", 25),
+    kitchen: rangePaths("kitchen", "k", 30),
     // lr17.jpg is not present in the original project assets.
     "living-room": rangePaths("living-room", "lr", 27).filter((src) => !src.endsWith("/lr17.jpg")),
     "stairs-and-terrace": rangePaths("stairs-and-terrace", "st", 72),
