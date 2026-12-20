@@ -190,7 +190,7 @@ test('gallery: all existing project images retained and every reference resolves
     assert.equal(images.length, disk.length);
     count += images.length;
   }
-  assert.equal(count, 205);
+  assert.equal(count, 210);
 });
 
 test('lightbox: open, buttons, arrow wraparound, Escape, backdrop, and scroll restoration', async () => {

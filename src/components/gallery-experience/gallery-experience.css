@@ -1,0 +1,65 @@
+/* Every selector is scoped to this opt-in kitchen prototype, including the
+   server-rendered header exclusion. Other routes keep their existing chrome. */
+/* Next's route scroll must reach the top in one step, not scrub the renovation
+   backwards through the homepage's previous scroll position. */
+html:has(.immersive-kitchen) { scroll-behavior: auto; }
+body:has(.immersive-kitchen) > .site-header { display: none; }
+.immersive-kitchen { min-width: 0; }
+.immersive-kitchen .experience-back { position: fixed; z-index: 60; top: max(20px, env(safe-area-inset-top)); left: max(24px, env(safe-area-inset-left)); display: inline-flex; align-items: center; gap: 13px; min-height: 44px; padding: 6px 15px; border: 1px solid #ffffff60; border-radius: 3px; background: #201e1ace; color: #fff; font-size: 11px; backdrop-filter: blur(12px); }
+.immersive-kitchen .experience-back span { font-size: 19px; }
+.immersive-kitchen .experience-back:hover { background: #201e1a; }
+.immersive-kitchen .experience-back:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+.gallery-experience { background: #29251f; color: #fff; }
+.gallery-experience[data-enhanced] { height: 550svh; }
+.experience-sticky { position: relative; height: 100svh; min-height: 420px; overflow: hidden; }
+.gallery-experience[data-enhanced] .experience-sticky { position: sticky; top: 0; }
+.experience-poster { object-fit: fill; }
+@media (max-aspect-ratio: 1/1) {
+  /* Match sceneFraming(): unchanged uniform cover scale, with the back/right
+     corner (source x=1188) at 64% of the viewport, clamped to image bounds. */
+  .experience-poster {
+    --scene-image-height: max(420px, 100svh);
+    object-fit: cover;
+    width: calc(var(--scene-image-height) * 1.5) !important;
+    max-width: none;
+    left: clamp(calc(100% - var(--scene-image-height) * 1.5), calc(64% - var(--scene-image-height) * 1.16015625), 0px) !important;
+  }
+}
+.experience-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.gallery-experience[data-enhanced="true"] .experience-canvas { opacity: 1; }
+.experience-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, #171611d9 0%, #17161133 23%, transparent 45%); }
+.experience-texts { position: absolute; left: clamp(24px, 5vw, 96px); bottom: max(64px, env(safe-area-inset-bottom)); width: min(570px, 65vw); pointer-events: none; display: none; }
+.gallery-experience[data-enhanced="true"] .experience-texts { display: block; }
+.experience-text { position: absolute; bottom: 0; opacity: 0; }
+.experience-text h2 { font-size: clamp(24px, 3vw, 44px); line-height: 1.17; font-weight: 400; text-wrap: balance; letter-spacing: -.035em; }
+.experience-text p { font-size: clamp(12px, 1.1vw, 15px); line-height: 1.6; margin-top: 14px; max-width: 420px; color: #f1ede6; }
+.experience-scroll { position: absolute; right: clamp(24px, 5vw, 96px); bottom: max(40px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .08em; color: white; text-shadow: 0 1px 6px #000; }
+.experience-arrows { font-size: 22px; letter-spacing: 10px; animation: experience-down 1.8s ease-in-out infinite; }
+@keyframes experience-down { 0%, 100% { transform: translateY(-3px); opacity: .5; } 50% { transform: translateY(4px); opacity: 1; } }
+.experience-caption { font-size: 12px; color: #d6d0c7; padding: 24px; text-align: center; }
+.experience-stages { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 0 24px 40px; }
+.experience-stages figure { margin: 0; }
+.experience-stages img { width: 100%; height: auto; }
+.experience-stages figcaption { font-size: 14px; margin-top: 12px; }
+.gallery-experience[data-enhanced] .experience-fallback { display: none; }
+.immersive-kitchen .kitchen-projects { padding-top: 96px; }
+.kitchen-concept-label { font-size: 11px; color: var(--muted); margin-bottom: 48px; max-width: 620px; }
+@media (max-width: 700px) {
+  .immersive-kitchen .experience-back { left: max(16px, env(safe-area-inset-left)); top: max(16px, env(safe-area-inset-top)); }
+  .experience-texts { left: 24px; bottom: max(95px, calc(env(safe-area-inset-bottom) + 75px)); width: calc(100% - 48px); }
+  .experience-text h2 { font-size: clamp(23px, 6.5vw, 32px); max-width: 360px; }
+  .experience-text p { max-width: 340px; font-size: 12px; }
+  .experience-scroll { left: 50%; right: auto; transform: translateX(-50%); bottom: max(22px, env(safe-area-inset-bottom)); white-space: nowrap; }
+  .experience-stages { grid-template-columns: 1fr; }
+  .immersive-kitchen .kitchen-projects { padding-top: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-experience[data-enhanced] { height: auto; }
+  .gallery-experience[data-enhanced] .experience-sticky { position: relative; }
+  .gallery-experience .experience-canvas, .gallery-experience .experience-texts, .experience-scroll { display: none; }
+  .gallery-experience[data-enhanced] .experience-fallback { display: block; }
+  .experience-arrows { animation: none; }
+}
+@media print {
+  .gallery-experience, .experience-back { display: none !important; }
+}
