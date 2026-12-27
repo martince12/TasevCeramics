@@ -5,7 +5,8 @@ const { test } = require("node:test");
 const origin = process.env.SEO_TEST_ORIGIN || "http://localhost:3100";
 const canonicalOrigin = "https://tasev-ceramics.com";
 const routes = ["/", "/gallery/bathroom", "/gallery/kitchen", "/gallery/living-room", "/gallery/stairs-and-terrace", "/gallery/pools", "/gallery/stone", "/keramicar-kavadarci"];
-const counts = [48, 25, 26, 72, 15, 19];
+const counts = [48, 30, 26, 72, 15, 19];
+const conceptCounts = { "/gallery/bathroom": 4, "/gallery/kitchen": 3, "/gallery/living-room": 4, "/gallery/stairs-and-terrace": 5 };
 
 function decode(value) {
   return value.replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&#x27;", "'");
@@ -61,12 +62,14 @@ test("every public page: unique metadata, canonical, social cards, language, hea
       assert.equal((await fetch(origin + image.pathname)).status, 200, value(name));
     }
     const images = tags(html, "img");
-    assert.equal(images.length, index === 0 ? 7 : route === "/keramicar-kavadarci" ? 7 : counts[index - 1], route);
+    const concepts = images.filter(image => decodeURIComponent(image.src).includes("/gallery-experience/"));
+    assert.equal(concepts.length, conceptCounts[route] || 0, route + " conceptual images stay separate");
+    assert.equal(images.length - concepts.length, index === 0 ? 7 : route === "/keramicar-kavadarci" ? 7 : counts[index - 1], route + " real photographs");
     for (const image of images) {
       assert.ok(image.alt.length > 15, image.alt);
       assert.ok(image.sizes, route);
     }
-    assert.equal(images.filter((item) => item.loading === "lazy").length, images.length - 1, route);
+    assert.equal(images.filter((item) => item.loading === "lazy").length, images.length - (concepts.length ? 2 : 1), route);
     assert.equal(tags(head, "link").filter((item) => item.rel === "alternate" && item.hreflang).length, 0);
     if (index === 0) {
       const graph = jsonLd(html).flatMap((item) => item["@graph"] || []);

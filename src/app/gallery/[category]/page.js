@@ -7,7 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { localService, serviceContent } from "@/data/serviceContent";
 import GalleryExperience from "@/components/gallery-experience/GalleryExperience";
-import { kitchenExperience } from "@/data/galleryExperiences";
+import { kitchenExperience, bathroomExperience, livingRoomExperience, stairsAndTerraceExperience } from "@/data/galleryExperiences";
 
 export function generateStaticParams() {
   return categories.map(({ slug }) => ({ category: slug }));
@@ -30,10 +30,11 @@ export default async function CategoryPage({ params }) {
   const selected = categories.find((item) => item.slug === category);
   if (!selected) notFound();
   const images = imagesByCategory[category];
-  const immersive = category === "kitchen";
+  const experience = category === "kitchen" ? kitchenExperience : category === "bathroom" ? bathroomExperience : category === "living-room" ? livingRoomExperience : category === "stairs-and-terrace" ? stairsAndTerraceExperience : null;
+  const immersive = Boolean(experience);
   const content = (
     <>
-      {immersive && <p className="kitchen-concept-label">Воведот е концептуелна визуелизација на процесот. Фотографиите подолу се од нашите реални изработки.</p>}
+      {immersive && <p className={`${category}-concept-label`}>Воведот е концептуелна визуелизација на процесот. Фотографиите подолу се од нашите реални изработки.</p>}
       <nav className="breadcrumbs" aria-label="Патека до страницата">
         <ol>
           <li><Link href="/">Почетна</Link></li>
@@ -41,7 +42,7 @@ export default async function CategoryPage({ params }) {
           <li><span aria-hidden="true">/</span><span aria-current="page">{selected.title}</span></li>
         </ol>
       </nav>
-      <div className="section-heading" data-reveal="up"><div><p className="eyebrow">Изработени проекти / Галерија{immersive ? " / Кујна" : ""}</p><h1>{immersive ? "Нашите изработки" : selected.title}</h1></div><p>{selected.description}<span className="category-count">{images.length} фотографии · Погледнете ја изработката одблиску.</span></p></div>
+      <div className="section-heading" data-reveal="up"><div><p className="eyebrow">Изработени проекти / Галерија{category === "kitchen" ? " / Кујна" : ""}</p><h1>{category === "kitchen" ? "Нашите изработки" : selected.title}</h1></div><p>{selected.description}<span className="category-count">{images.length} фотографии · Погледнете ја изработката одблиску.</span></p></div>
       <nav className="category-nav" aria-label="Категории на проекти">{categories.map((item) => <Link key={item.slug} href={`/gallery/${item.slug}`} aria-current={item.slug === category ? "page" : undefined}>{item.title}</Link>)}</nav>
       <GalleryLightboxGrid images={images} title={selected.title} imageAlt={selected.imageAlt} />
       <section className="service-section service-copy" aria-labelledby="category-service-title">
@@ -53,10 +54,10 @@ export default async function CategoryPage({ params }) {
     </>
   );
   return (
-    <main id="main-content" className={immersive ? "immersive-kitchen" : "category-page container"}>
+    <main id="main-content" className={immersive ? `immersive-${category}` : "category-page container"}>
       <JsonLd data={breadcrumbSchema(selected)} />
-      {immersive && <GalleryExperience config={kitchenExperience} />}
-      {immersive ? <div className="category-page container kitchen-projects">{content}</div> : content}
+      {immersive && <GalleryExperience config={experience} />}
+      {immersive ? <div className={`category-page container ${category}-projects`}>{content}</div> : content}
     </main>
   );
 }

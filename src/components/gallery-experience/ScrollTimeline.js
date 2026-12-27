@@ -12,6 +12,13 @@ export function attachScrollTimeline(root, canvas, scene, stages, onFailure, onR
   const render = () => {
     frame = 0;
     if (failed) return;
+    // Next can temporarily hide a cached route during history navigation.
+    // Wait for its ResizeObserver notification instead of baking zero-size
+    // textures (also possible while reduced-motion CSS is taking effect).
+    if (canvas.clientWidth === 0 || canvas.clientHeight === 0) {
+      needsResize = true;
+      return;
+    }
     const resized = needsResize;
     try {
       if (needsResize) { scene.resize(); needsResize = false; }
@@ -24,8 +31,10 @@ export function attachScrollTimeline(root, canvas, scene, stages, onFailure, onR
       root.dataset.progress = progress.toFixed(4);
       texts.forEach((element, index) => {
         const stage = stages[index];
-        const enter = smooth(interval(progress, stage.start + 0.012, stage.start + 0.035));
-        const leave = index === stages.length - 1 ? 1 : 1 - smooth(interval(progress, stage.end - 0.035, stage.end - 0.008));
+        // Short, scroll-controlled setting/drying captions can opt into a
+        // compact fade. Existing category timing stays exactly as before.
+        const enter = smooth(interval(progress, stage.start + (stage.compactFade ? .002 : .012), stage.start + (stage.compactFade ? .008 : .035)));
+        const leave = index === stages.length - 1 ? 1 : 1 - smooth(interval(progress, stage.end - (stage.compactFade ? .008 : .035), stage.end - (stage.compactFade ? .002 : .008)));
         const opacity = enter * leave;
         element.style.opacity = opacity;
         element.style.transform = `translateY(${(1 - opacity) * 12}px)`;

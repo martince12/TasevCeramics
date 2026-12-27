@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { createKitchenScene } from "./KitchenScene";
+import { createBathroomScene } from "./BathroomScene";
+import { createLivingRoomScene } from "./LivingRoomScene";
+import { createStairsAndTerraceScene } from "./StairsAndTerraceScene";
 import { attachScrollTimeline } from "./ScrollTimeline";
 import "./gallery-experience.css";
 
-const sceneFactories = { kitchen: createKitchenScene };
+const sceneFactories = { kitchen: createKitchenScene, bathroom: createBathroomScene, "living-room": createLivingRoomScene, "stairs-and-terrace": createStairsAndTerraceScene };
 
 function loadImage(src) {
   return new Promise((resolve, reject) => {
@@ -22,6 +25,11 @@ export default function GalleryExperience({ config }) {
   const root = useRef(null);
   const canvas = useRef(null);
 
+  useLayoutEffect(() => {
+    if (!config.reserveScrollLayout || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.ResizeObserver) return;
+    if (canvas.current.getContext("2d")) root.current.dataset.enhanced = "pending";
+  }, [config]);
+
   useEffect(() => {
     const element = root.current;
     const surface = canvas.current;
@@ -31,18 +39,21 @@ export default function GalleryExperience({ config }) {
       const current = ++generation;
       cleanup();
       cleanup = () => {};
-      delete element.dataset.enhanced;
+      if (!config.reserveScrollLayout) delete element.dataset.enhanced;
       delete element.dataset.progress;
-      if (preference.matches || !window.ResizeObserver || !sceneFactories[config.id]) return;
+      if (preference.matches || !window.ResizeObserver || !sceneFactories[config.id]) { delete element.dataset.enhanced; return; }
       try {
-        if (!surface.getContext("2d")) return;
-        // The initial image is server-rendered. Only two additional compressed
-        // plates are needed, and they load after hydration, not before first paint.
+        if (!surface.getContext("2d")) { delete element.dataset.enhanced; return; }
+        // Reserve the layout before paint and asynchronous downloads so native
+        // history restores against the sticky section, not the shorter fallback.
+        // The unfinished poster remains visible until the first measured frame.
+        if (config.reserveScrollLayout) element.dataset.enhanced = "pending";
+        // The initial image is server-rendered. Additional compressed plates
+        // load after hydration, not before first paint.
         const entries = await Promise.all(Object.entries(config.assets).map(async ([key, src]) => [key, await loadImage(src)]));
         if (disposed || current !== generation) return;
         const scene = sceneFactories[config.id](surface, Object.fromEntries(entries));
         try {
-          // Reserve the scroll layout while the unfinished poster stays visible.
           // Canvas and text are revealed together after the first measured frame.
           element.dataset.enhanced = "pending";
           const detach = attachScrollTimeline(element, surface, scene, config.stages, () => {
@@ -65,9 +76,9 @@ export default function GalleryExperience({ config }) {
   return (
     <>
       <Link className="experience-back" href={config.backHref} aria-label="Назад кон галеријата на почетната страница"><span aria-hidden="true">←</span> Назад</Link>
-      <section ref={root} className="gallery-experience" aria-label="Концептуелна визуелизација на реновирање кујна">
+      <section ref={root} className="gallery-experience" aria-label={config.label || "Концептуелна визуелизација на реновирање кујна"}>
         <div className="experience-sticky">
-          <Image className="experience-poster" src={config.assets.initial} alt="Концептуелна кујна пред реновирање, со необработени ѕидови и бетонски под" fill sizes="100vw" priority />
+          <Image className="experience-poster" src={config.assets.initial} alt={config.initialAlt || "Концептуелна кујна пред реновирање, со необработени ѕидови и бетонски под"} fill sizes="100vw" priority />
           <canvas ref={canvas} className="experience-canvas" aria-hidden="true" />
           <div className="experience-shade" aria-hidden="true" />
           <div className="experience-texts" aria-hidden="true">
@@ -78,10 +89,12 @@ export default function GalleryExperience({ config }) {
           <div className="experience-scroll" data-scroll-indicator aria-hidden="true"><span>Scroll down</span><span className="experience-arrows">↓ ↓</span></div>
         </div>
         <div className="experience-fallback">
-          <p className="experience-caption">Концептуелна визуелизација · Подготовката се избира според подлогата.</p>
+          <p className="experience-caption">{config.caption || "Концептуелна визуелизација · Подготовката се избира според подлогата."}</p>
           <div className="experience-stages">
+            {config.fallbackStages ? config.fallbackStages.map(stage => <figure key={stage.asset}><Image src={config.assets[stage.asset]} width={config.width} height={config.height} sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" alt={stage.alt} /><figcaption>{stage.caption}</figcaption></figure>) : <>
             <figure><Image src={config.assets.prepared} width={1536} height={1024} sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" alt="Концептуелната кујна со подготвени ѕидови и израмнет под" /><figcaption>Подготовка на ѕидовите и израмнување на подот.</figcaption></figure>
             <figure><Image src={config.assets.finished} width={1536} height={1024} sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" alt="Истата концептуелна кујна со завршени керамички површини" /><figcaption>Прецизно поставена керамика и чисти споеви.</figcaption></figure>
+            </>}
           </div>
         </div>
       </section>

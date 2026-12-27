@@ -219,3 +219,33 @@ test("timeline reveals its first frame and text together, respects restored scro
     }
   } finally { Object.assign(globalThis, previous); }
 });
+
+test("a hidden cached route waits for visible dimensions before initializing or redrawing", () => {
+  const previous = { window: globalThis.window, ResizeObserver: globalThis.ResizeObserver, requestAnimationFrame: globalThis.requestAnimationFrame, cancelAnimationFrame: globalThis.cancelAnimationFrame };
+  const events = new Map(), frames = new Map(), draws = [];
+  let id = 0, resize, resized = 0, ready = 0, failed = false;
+  globalThis.window = { addEventListener: (name, fn) => events.set(name, fn), removeEventListener: name => events.delete(name) };
+  globalThis.requestAnimationFrame = fn => { frames.set(++id, fn); return id; };
+  globalThis.cancelAnimationFrame = key => frames.delete(key);
+  globalThis.ResizeObserver = class { constructor(fn) { resize = fn; } observe() {} disconnect() {} };
+  const flush = () => { const callbacks = [...frames.values()]; frames.clear(); callbacks.forEach(fn => fn()); };
+  const canvas = { clientWidth: 0, clientHeight: 0 };
+  const root = { dataset: {}, querySelectorAll: () => [], querySelector: () => ({ style: {} }), getBoundingClientRect: () => ({ top: -990, height: 5500 }) };
+  try {
+    const detach = attachScrollTimeline(root, canvas, { resize() { resized++; }, draw(p) { draws.push(p); } }, [], () => { failed = true; }, () => { ready++; });
+    flush();
+    assert.equal(ready, 0);
+    assert.equal(resized, 0);
+    assert.equal(frames.size, 0, "no polling loop while hidden");
+    canvas.clientWidth = 375; canvas.clientHeight = 1000; resize(); flush();
+    assert.deepEqual(draws, [.22]);
+    assert.equal(ready, 1);
+    canvas.clientWidth = 0; resize(); flush();
+    assert.equal(resized, 1);
+    canvas.clientWidth = 375; resize(); flush();
+    assert.deepEqual(draws, [.22, .22]);
+    assert.equal(ready, 1);
+    assert.equal(failed, false);
+    detach();
+  } finally { Object.assign(globalThis, previous); }
+});
