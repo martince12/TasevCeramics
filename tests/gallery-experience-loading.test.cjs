@@ -5,7 +5,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const { transform, loadBindings } = require("next/dist/build/swc");
 
-async function mount({ reduced = false, canvasSupported = true } = {}) {
+async function mount({ reduced = false, canvasSupported = true, pool = false, portrait = true } = {}) {
   await loadBindings();
   const filename = "src/components/gallery-experience/GalleryExperience.js";
   const { code } = await transform(fs.readFileSync(path.join(__dirname, "..", filename), "utf8"), {
@@ -13,6 +13,8 @@ async function mount({ reduced = false, canvasSupported = true } = {}) {
   });
   const root = { dataset: {} }, requests = [], loadingStates = [], listeners = new Map();
   const surface = { getContext: () => canvasSupported ? {} : null };
+  const orientation = { matches: portrait, addEventListener: (name, fn) => listeners.set('orientation', fn), removeEventListener: () => listeners.delete('orientation') };
+  const layouts = [];
   let ref = 0, layoutEffect, passiveEffect, ready, scenes = 0, disposals = 0, detachments = 0;
   const dependencies = {
     react: {
@@ -24,6 +26,7 @@ async function mount({ reduced = false, canvasSupported = true } = {}) {
     "./KitchenScene": { createKitchenScene() {} },
     "./LivingRoomScene": { createLivingRoomScene() {} },
     "./StairsAndTerraceScene": { createStairsAndTerraceScene() {} },
+    "./PoolScene": { createPoolScene(_canvas, _images, layout) { scenes++; layouts.push(layout); return { dispose() { disposals++; } }; } },
     "./BathroomScene": { createBathroomScene() { scenes++; return { dispose() { disposals++; } }; } },
     "./ScrollTimeline": { attachScrollTimeline(_root, _surface, _scene, _stages, _failure, onReady) {
       ready = onReady;
@@ -33,17 +36,34 @@ async function mount({ reduced = false, canvasSupported = true } = {}) {
   const exports = {};
   vm.runInNewContext(code, { exports, require: id => Object.hasOwn(dependencies, id) ? dependencies[id] : require(id), window: {
     ResizeObserver: class {},
-    matchMedia: () => ({ matches: reduced, addEventListener: (name, fn) => listeners.set(name, fn), removeEventListener: name => listeners.delete(name) }),
+    matchMedia: query => query.includes('aspect-ratio') ? orientation : ({ matches: reduced, addEventListener: (name, fn) => listeners.set(name, fn), removeEventListener: name => listeners.delete(name) }),
     Image: class { constructor() { requests.push(this); } set src(value) { this.url = value; loadingStates.push(root.dataset.enhanced); } },
   } });
-  exports.default({ config: { id: "bathroom", reserveScrollLayout: true, assets: { initial: "initial", prepared: "prepared", waterproofed: "waterproofed", finished: "finished", lit: "lit" }, stages: [], fallbackStages: [] } });
+  const assets = { initial: "initial", prepared: "prepared", waterproofed: "waterproofed", finished: "finished", lit: "lit" };
+  exports.default({ config: { id: pool ? "pools" : "bathroom", reserveScrollLayout: true, assets, mobileAssets: pool ? Object.fromEntries(Object.entries(assets).map(([k,v])=>[k,'mobile/'+v])) : undefined, stages: [], fallbackStages: [] } });
   layoutEffect?.();
   assert.equal(root.dataset.enhanced, reduced || !canvasSupported ? undefined : "pending", "reserve before passive asset loading");
   const unmount = passiveEffect();
-  return { root, requests, loadingStates, unmount, listeners, get ready() { return ready; }, get scenes() { return scenes; }, get disposals() { return disposals; }, get detachments() { return detachments; } };
+  return { root, requests, loadingStates, unmount, listeners, orientation, layouts, get ready() { return ready; }, get scenes() { return scenes; }, get disposals() { return disposals; }, get detachments() { return detachments; } };
 }
 
 const settled = () => new Promise(resolve => setImmediate(resolve));
+
+test("pool orientation loads only the selected plates and ignores stale download failures", async () => {
+  const app = await mount({pool:true});
+  assert.ok(app.requests.every(image=>image.url.startsWith('mobile/')));
+  app.orientation.matches = false; app.listeners.get('orientation')();
+  assert.equal(app.requests.length,10);
+  app.requests.slice(5).forEach(image=>image.onload()); await settled(); app.ready();
+  app.requests[0].onerror(new Error('obsolete portrait request')); await settled();
+  assert.equal(app.root.dataset.enhanced,'true');
+  assert.deepEqual(app.layouts,['landscape']);
+  app.orientation.matches = true; app.listeners.get('orientation')();
+  assert.equal(app.disposals,1); assert.equal(app.root.dataset.enhanced,'pending');
+  app.requests.slice(10).forEach(image=>image.onload()); await settled(); app.ready();
+  assert.deepEqual(app.layouts,['landscape','portrait']);
+  app.unmount(); assert.equal(app.disposals,2); assert.equal(app.listeners.size,0);
+});
 
 test("layout is reserved before any image download; canvas readiness waits for all five plates", async () => {
   const app = await mount();

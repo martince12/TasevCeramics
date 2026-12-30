@@ -7,7 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { localService, serviceContent } from "@/data/serviceContent";
 import GalleryExperience from "@/components/gallery-experience/GalleryExperience";
-import { kitchenExperience, bathroomExperience, livingRoomExperience, stairsAndTerraceExperience } from "@/data/galleryExperiences";
+import { kitchenExperience, bathroomExperience, livingRoomExperience, stairsAndTerraceExperience, poolExperience } from "@/data/galleryExperiences";
 
 export function generateStaticParams() {
   return categories.map(({ slug }) => ({ category: slug }));
@@ -30,7 +30,7 @@ export default async function CategoryPage({ params }) {
   const selected = categories.find((item) => item.slug === category);
   if (!selected) notFound();
   const images = imagesByCategory[category];
-  const experience = category === "kitchen" ? kitchenExperience : category === "bathroom" ? bathroomExperience : category === "living-room" ? livingRoomExperience : category === "stairs-and-terrace" ? stairsAndTerraceExperience : null;
+  const experience = category === "kitchen" ? kitchenExperience : category === "bathroom" ? bathroomExperience : category === "living-room" ? livingRoomExperience : category === "stairs-and-terrace" ? stairsAndTerraceExperience : category === "pools" ? poolExperience : null;
   const immersive = Boolean(experience);
   const content = (
     <>
