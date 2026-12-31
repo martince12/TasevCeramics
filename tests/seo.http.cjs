@@ -6,7 +6,7 @@ const origin = process.env.SEO_TEST_ORIGIN || "http://localhost:3100";
 const canonicalOrigin = "https://tasev-ceramics.com";
 const routes = ["/", "/gallery/bathroom", "/gallery/kitchen", "/gallery/living-room", "/gallery/stairs-and-terrace", "/gallery/pools", "/gallery/stone", "/keramicar-kavadarci"];
 const counts = [48, 30, 26, 72, 15, 19];
-const conceptCounts = { "/gallery/bathroom": 4, "/gallery/kitchen": 3, "/gallery/living-room": 4, "/gallery/stairs-and-terrace": 5, "/gallery/pools": 5 };
+const conceptCounts = { "/gallery/bathroom": 4, "/gallery/kitchen": 3, "/gallery/living-room": 4, "/gallery/stairs-and-terrace": 5, "/gallery/pools": 5, "/gallery/stone": 3 };
 
 function decode(value) {
   return value.replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&#x27;", "'");
@@ -67,10 +67,10 @@ test("every public page: unique metadata, canonical, social cards, language, hea
     assert.equal(images.length - concepts.length, index === 0 ? 7 : route === "/keramicar-kavadarci" ? 7 : counts[index - 1], route + " real photographs");
     for (const image of images) {
       assert.ok(image.alt.length > 15, image.alt);
-      // The unoptimized pool poster uses an art-directed picture source;
+      // The unoptimized portrait poster uses an art-directed picture source;
       // sizes is only required for width-descriptor srcsets, not this source.
-      if (route === "/gallery/pools" && image.src === "/gallery-experience/pools/unfinished.webp") {
-        assert.match(html, /<source media="\(max-aspect-ratio: 1\/1\)" srcSet="\/gallery-experience\/pools\/mobile\/unfinished.webp"/);
+      if (["pools", "stone"].some(category => route === `/gallery/${category}` && image.src === `/gallery-experience/${category}/unfinished.webp`)) {
+        assert.ok(html.includes(`<source media="(max-aspect-ratio: 1/1)" srcSet="/gallery-experience/${route.split("/").at(-1)}/mobile/unfinished.webp"`));
       } else assert.ok(image.sizes, route);
     }
     assert.equal(images.filter((item) => item.loading === "lazy").length, images.length - (concepts.length ? 2 : 1), route);

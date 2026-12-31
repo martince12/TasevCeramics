@@ -1,3 +1,23 @@
+const stoneAssets = prefix => ({ initial: `${prefix}/unfinished.webp`, prepared: `${prefix}/prepared.webp`, finished: `${prefix}/finished.webp` });
+
+export const stoneExperience = {
+  id: "stone", reserveScrollLayout: true, backHref: "/#gallery", width: 1672, height: 941,
+  label: "Концептуелна визуелизација на поставување декоративен камен",
+  initialAlt: "Концептуелен необработен надворешен ѕид со видлив архитектонски агол и постојна тераса пред поставување декоративен камен",
+  caption: "Концептуелна визуелизација на изработката. Подготовката и начинот на поставување зависат од каменот, подлогата и условите на проектот.",
+  assets: stoneAssets("/gallery-experience/stone"), mobileAssets: stoneAssets("/gallery-experience/stone/mobile"),
+  fallbackStages: [
+    { asset: "prepared", alt: "Истиот концептуелен надворешен ѕид со израмнета и подготвена површина, со зачувана околна архитектура", caption: "Подготовка и израмнување на ѕидот пред поставување на каменот." },
+    { asset: "finished", alt: "Завршен концептуелен ѕид обложен со ситен природен декоративен камен во хоризонтални поместени редови и природно степенест раб", caption: "Природна текстура, поместени споеви и внимателно обработени архитектонски агли." },
+  ],
+  stages: [
+    { start: 0, end: .12, title: "Сè започнува со добра основа.", description: "Природниот камен бара внимателно подготвена површина." },
+    { start: .12, end: .32, title: "Подготовка на ѕидот", description: "Израмнување на површината за прецизно поставување на декоративниот камен." },
+    { start: .32, end: .90, title: "Камен по камен", description: "Прецизно поставување, природна текстура и внимание на секој детал." },
+    { start: .90, end: 1, title: "Природна текстура. Прецизна изработка.", description: "Погледнете ги нашите реализирани проекти." },
+  ],
+};
+
 const poolAssets = prefix => ({
   initial: `${prefix}/unfinished.webp`, prepared: `${prefix}/prepared.webp`,
   waterproofed: `${prefix}/waterproofed.webp`, dry: `${prefix}/dry-finished.webp`, water: `${prefix}/finished-with-water.webp`,

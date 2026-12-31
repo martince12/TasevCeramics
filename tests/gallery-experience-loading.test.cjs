@@ -24,6 +24,7 @@ async function mount({ reduced = false, canvasSupported = true, pool = false, po
     },
     "next/link": "a", "next/image": "img", "./gallery-experience.css": {},
     "./KitchenScene": { createKitchenScene() {} },
+    "./StoneScene": { createStoneScene() {} },
     "./LivingRoomScene": { createLivingRoomScene() {} },
     "./StairsAndTerraceScene": { createStairsAndTerraceScene() {} },
     "./PoolScene": { createPoolScene(_canvas, _images, layout) { scenes++; layouts.push(layout); return { dispose() { disposals++; } }; } },

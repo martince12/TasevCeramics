@@ -2,13 +2,13 @@
    server-rendered header exclusion. Other routes keep their existing chrome. */
 /* Next's route scroll must reach the top in one step, not scrub the renovation
    backwards through the homepage's previous scroll position. */
-html:has(:is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools)) { scroll-behavior: auto; }
-body:has(:is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools)) > .site-header { display: none; }
-:is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools) { min-width: 0; }
-:is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools) .experience-back { position: fixed; z-index: 60; top: max(20px, env(safe-area-inset-top)); left: max(24px, env(safe-area-inset-left)); display: inline-flex; align-items: center; gap: 13px; min-height: 44px; padding: 6px 15px; border: 1px solid #ffffff60; border-radius: 3px; background: #201e1ace; color: #fff; font-size: 11px; backdrop-filter: blur(12px); }
-:is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools) .experience-back span { font-size: 19px; }
-:is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools) .experience-back:hover { background: #201e1a; }
-:is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools) .experience-back:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+html:has(:is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools, .immersive-stone)) { scroll-behavior: auto; }
+body:has(:is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools, .immersive-stone)) > .site-header { display: none; }
+:is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools, .immersive-stone) { min-width: 0; }
+:is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools, .immersive-stone) .experience-back { position: fixed; z-index: 60; top: max(20px, env(safe-area-inset-top)); left: max(24px, env(safe-area-inset-left)); display: inline-flex; align-items: center; gap: 13px; min-height: 44px; padding: 6px 15px; border: 1px solid #ffffff60; border-radius: 3px; background: #201e1ace; color: #fff; font-size: 11px; backdrop-filter: blur(12px); }
+:is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools, .immersive-stone) .experience-back span { font-size: 19px; }
+:is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools, .immersive-stone) .experience-back:hover { background: #201e1a; }
+:is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools, .immersive-stone) .experience-back:focus-visible { outline: 3px solid white; outline-offset: 4px; }
 .gallery-experience { background: #29251f; color: #fff; }
 .gallery-experience[data-enhanced] { height: 550svh; }
 .experience-sticky { position: relative; height: 100svh; min-height: 420px; overflow: hidden; }
@@ -42,16 +42,16 @@ body:has(:is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .i
 .experience-stages img { width: 100%; height: auto; }
 .experience-stages figcaption { font-size: 14px; margin-top: 12px; }
 .gallery-experience[data-enhanced] .experience-fallback { display: none; }
-:is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools) :is(.kitchen-projects, .bathroom-projects, .living-room-projects, .stairs-and-terrace-projects, .pools-projects) { padding-top: 96px; }
-:is(.kitchen-concept-label, .bathroom-concept-label, .living-room-concept-label, .stairs-and-terrace-concept-label, .pools-concept-label) { font-size: 11px; color: var(--muted); margin-bottom: 48px; max-width: 620px; }
+:is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools, .immersive-stone) :is(.kitchen-projects, .bathroom-projects, .living-room-projects, .stairs-and-terrace-projects, .pools-projects, .stone-projects) { padding-top: 96px; }
+:is(.kitchen-concept-label, .bathroom-concept-label, .living-room-concept-label, .stairs-and-terrace-concept-label, .pools-concept-label, .stone-concept-label) { font-size: 11px; color: var(--muted); margin-bottom: 48px; max-width: 620px; }
 @media (max-width: 700px) {
-  :is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools) .experience-back { left: max(16px, env(safe-area-inset-left)); top: max(16px, env(safe-area-inset-top)); }
+  :is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools, .immersive-stone) .experience-back { left: max(16px, env(safe-area-inset-left)); top: max(16px, env(safe-area-inset-top)); }
   .experience-texts { left: 24px; bottom: max(95px, calc(env(safe-area-inset-bottom) + 75px)); width: calc(100% - 48px); }
   .experience-text h2 { font-size: clamp(23px, 6.5vw, 32px); max-width: 360px; }
   .experience-text p { max-width: 340px; font-size: 12px; }
   .experience-scroll { left: 50%; right: auto; transform: translateX(-50%); bottom: max(22px, env(safe-area-inset-bottom)); white-space: nowrap; }
   .experience-stages { grid-template-columns: 1fr; }
-  :is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools) :is(.kitchen-projects, .bathroom-projects, .living-room-projects, .stairs-and-terrace-projects, .pools-projects) { padding-top: 80px; }
+  :is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .immersive-stairs-and-terrace, .immersive-pools, .immersive-stone) :is(.kitchen-projects, .bathroom-projects, .living-room-projects, .stairs-and-terrace-projects, .pools-projects, .stone-projects) { padding-top: 80px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gallery-experience[data-enhanced] { height: auto; }
@@ -120,4 +120,18 @@ body:has(:is(.immersive-kitchen, .immersive-bathroom, .immersive-living-room, .i
 }
 @media (prefers-reduced-motion: reduce) {
   .immersive-pools .gallery-experience[data-enhanced] { height: auto; }
+}
+
+/* Stone uses matching portrait plates and a shorter 3.5-viewport scroll travel. */
+.immersive-stone { overflow-anchor: none; }
+.immersive-stone .gallery-experience[data-enhanced] { height: 450svh; }
+.immersive-stone .experience-poster {
+  width: 100% !important; height: 100% !important;
+  left: 0 !important; top: 0 !important; object-fit: cover; object-position: 50% 50%;
+}
+@media (max-aspect-ratio: 1/1) {
+  .immersive-stone .experience-poster { object-position: 50% 57%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .immersive-stone .gallery-experience[data-enhanced] { height: auto; }
 }

@@ -8,10 +8,11 @@ import { createBathroomScene } from "./BathroomScene";
 import { createLivingRoomScene } from "./LivingRoomScene";
 import { createStairsAndTerraceScene } from "./StairsAndTerraceScene";
 import { createPoolScene } from "./PoolScene";
+import { createStoneScene } from "./StoneScene";
 import { attachScrollTimeline } from "./ScrollTimeline";
 import "./gallery-experience.css";
 
-const sceneFactories = { kitchen: createKitchenScene, bathroom: createBathroomScene, "living-room": createLivingRoomScene, "stairs-and-terrace": createStairsAndTerraceScene, pools: createPoolScene };
+const sceneFactories = { kitchen: createKitchenScene, bathroom: createBathroomScene, "living-room": createLivingRoomScene, "stairs-and-terrace": createStairsAndTerraceScene, pools: createPoolScene, stone: createStoneScene };
 
 function loadImage(src) {
   return new Promise((resolve, reject) => {

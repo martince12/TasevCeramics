@@ -1,0 +1,254 @@
+{
+  "provider": "built-in image_gen",
+  "sourceDirectory": "C:/Users/tasev/.codex/generated_images/01a28a9e-7b23-7683-8814-080d8034a502",
+  "prompts": {
+    "initial": "Use case: photorealistic-natural. Create a premium realistic architectural photograph, wide landscape 16:9, maximum native resolution, for an exterior renovation visualization. Contemporary residential house in natural soft afternoon daylight. Main subject is one large unfinished rough grey plaster feature wall, approximately 3.6m wide and 2.4m tall, viewed from slightly angled three-quarter eye-level perspective. The wall turns around one clearly visible outside vertical corner into a short 0.9m return wall. Main wall centered in middle 65% of image width, whole wall from top to ground visible with generous breathing room and neutral stone patio foreground occupying lower 25%. Keep verticals straight, natural 40mm architectural lens, no wide-angle distortion. Smooth smoky-white adjoining house facade beside the feature wall; a narrow strip of smooth plaster at one side of the large wall gives a place for the later stone cladding boundary. A small glimpse of dark glazing and minimal garden at far edges, blue-grey sky above. The large wall and return are ROUGH unfinished mottled grey render, visibly uneven but structurally sound, no decorative stones, no tile joints, no mesh, no tools, no people. Neutral existing patio stays finished and understated. Light comes from upper left, subtly grazing the wall. Sophisticated restrained natural palette, clear realistic detail. No captions, logos, watermarks, graphic overlays, furniture or distracting plants. Leave empty lower foreground for website text; do not put text in the image.",
+    "desktop": "Edit target: attached unfinished exterior wall photograph. Preserve this EXACT building, unfinished grey wall, smooth white plaster at left, two right corner faces, dark glazing, roof, patio, materials and daylight. Change ONLY camera framing: step back significantly, about 25 percent, to create a wider architectural photograph. 16:9 landscape, maximum native resolution. The entire main wall should occupy only the middle 60% of image width and 55% of image height, with the entire roof fascia clearly inside image and visible sky above, neutral patio filling lower 25–30%, and a little more house and garden at both sides. Keep original camera angle and straight verticals. Do not enlarge or stretch the wall, do not change architecture or textures. No stone installed, no new objects or text. Photorealistic outdoor architectural photography with generous breathing room.",
+    "mobile": "Edit target/reference: attached unfinished wall photograph. Make an intentionally composed 9:16 PORTRAIT architectural view of this exact contemporary house and unfinished grey feature wall, same materials, roof, off-white plaster beside left edge, glazing, right corner/return, patio and daylight. Step back so the large feature wall and right corner together fit within the middle 70% of image WIDTH and middle 45% of image HEIGHT, from x15% to85%, y25% to70%. Keep realistic wall proportions, not a tall narrow stretched wall. A substantial grey wall plane, adjacent white plaster strip, and right corner must remain visible. Plenty of neutral patio in lower30% and sky/roof above. Preserve 3/4 natural perspective and same house identity, not a different building. No stone installed, no tools, no furnishings, no people, no text. Crisp photorealistic native high resolution, do not crop the wall tightly.",
+    "prepare": "Precise object edit. Edit ONLY the rough unfinished grey wall surfaces of this exact photo: the large main wall, the narrow inward return at right, and the narrow outward-facing right pier. Make those surfaces evenly leveled smooth warm light-grey/off-white fine render, ready to receive decorative stone. Preserve the slight grazing light and eave shadow. NO stone, tiles, mesh, waterproofing, tools, people, furniture or new objects. Keep EVERYTHING ELSE pixel-aligned and visually identical: exact camera framing, building proportions, roof and soffit, dark glazed door, already smooth plaster beside it, patio stones and their grout, sky, garden, trees and all shadows. Preserve original aspect ratio and native resolution. Photorealistic masonry preparation.",
+    "finish": "Precise object edit. On this EXACT unfinished-wall photo, install professional natural decorative split-face stone ONLY over the large main grey wall and its two narrow right corner/pier faces. This wall is about 3.6m wide and 2.4m high. Stones are SMALL horizontal rectangular strips about 15cm long, 3–5cm high and 2cm thick: approximately 60 fine horizontal courses from ground to soffit and 24 short stones per course across the main face. Stagger vertical joints like brickwork. Show many small separate slender stones, not large blocks, not tall tiles, not broad prefabricated panels. Rough split limestone texture, irregular natural face grain and chipped edges, matte warm natural grey mixed with light beige and muted taupe, subtle darker-grey variation, small realistic 2cm relief and narrow contact shadows, refined tight joints without deep grout. Wrap courses professionally around both right corners. Clean flat termination at ground and soffit. At the LEFT boundary against white plaster, subtle small stepped variations of individual stone ends, deliberate and neat. Preserve EXACT camera framing, wall outline, roof, soffit, door, adjacent smooth white plaster, patio and every paving joint, garden, sky, trees, lighting and shadows. No changes outside the grey wall, no new objects. Original native resolution and aspect ratio. Premium sharp photorealistic architecture; warm natural stone relief clearly visible, no artificial sharpening, no smooth ceramic look."
+  },
+  "files": {
+    "landscape": {
+      "initial": "exec-78ec1c0b-fa3e-4212-ad03-1286bc682322.png",
+      "prepared": "exec-a51169af-180a-4b0e-a869-82590184542a.png",
+      "finished": "exec-9d465429-dc50-4c08-a700-537a98d4ceb2.png"
+    },
+    "portrait": {
+      "initial": "exec-e932b20f-b96c-4f59-8ee7-ee5f31f97578.png",
+      "prepared": "exec-0bbcbb25-503e-486d-818d-da513743360a.png",
+      "finished": "exec-a0ce8e9a-00ee-4776-8af4-015c77a79565.png"
+    }
+  },
+  "registration": {
+    "landscape": {
+      "prepared": [
+        [
+          [
+            503,
+            294
+          ],
+          [
+            1250,
+            305
+          ],
+          [
+            1250,
+            727
+          ],
+          [
+            503,
+            736
+          ]
+        ],
+        [
+          [
+            1250,
+            305
+          ],
+          [
+            1304,
+            287
+          ],
+          [
+            1304,
+            739
+          ],
+          [
+            1250,
+            727
+          ]
+        ],
+        [
+          [
+            1304,
+            287
+          ],
+          [
+            1370,
+            287
+          ],
+          [
+            1370,
+            739
+          ],
+          [
+            1304,
+            739
+          ]
+        ]
+      ],
+      "finished": [
+        [
+          [
+            488,
+            295
+          ],
+          [
+            1250,
+            305
+          ],
+          [
+            1250,
+            726
+          ],
+          [
+            488,
+            735
+          ]
+        ],
+        [
+          [
+            1250,
+            305
+          ],
+          [
+            1305,
+            285
+          ],
+          [
+            1305,
+            737
+          ],
+          [
+            1250,
+            726
+          ]
+        ],
+        [
+          [
+            1305,
+            285
+          ],
+          [
+            1372,
+            287
+          ],
+          [
+            1372,
+            737
+          ],
+          [
+            1305,
+            737
+          ]
+        ]
+      ]
+    },
+    "portrait": {
+      "prepared": [
+        [
+          [
+            172,
+            606
+          ],
+          [
+            754,
+            657
+          ],
+          [
+            754,
+            1049
+          ],
+          [
+            173,
+            1087
+          ]
+        ],
+        [
+          [
+            754,
+            657
+          ],
+          [
+            816,
+            644
+          ],
+          [
+            816,
+            1059
+          ],
+          [
+            754,
+            1049
+          ]
+        ],
+        [
+          [
+            816,
+            644
+          ],
+          [
+            856,
+            648
+          ],
+          [
+            856,
+            1056
+          ],
+          [
+            816,
+            1059
+          ]
+        ]
+      ],
+      "finished": [
+        [
+          [
+            166,
+            607
+          ],
+          [
+            757,
+            657
+          ],
+          [
+            757,
+            1047
+          ],
+          [
+            166,
+            1087
+          ]
+        ],
+        [
+          [
+            757,
+            657
+          ],
+          [
+            814,
+            644
+          ],
+          [
+            814,
+            1058
+          ],
+          [
+            757,
+            1047
+          ]
+        ],
+        [
+          [
+            814,
+            644
+          ],
+          [
+            857,
+            648
+          ],
+          [
+            857,
+            1055
+          ],
+          [
+            814,
+            1058
+          ]
+        ]
+      ]
+    }
+  },
+  "materialRegistration": "Both final viewpoints use the landscape stone face, mapped onto their corresponding wall planes, to preserve the same fine stone scale and pattern. Portrait generated finished image is retained as the visual reference. Wall preparation and background use each viewpoint's own plates; only wall materials are resampled."
+}
